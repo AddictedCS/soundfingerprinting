@@ -7,6 +7,25 @@
 
 _soundfingerprinting_ is a C# framework designed for companies, enthusiasts, researchers in the fields of digital signal processing, data mining and audio/video recognition. It implements an efficient algorithm which provides fast insert and retrieval of acoustic and video fingerprints with high precision and recall rate.
 
+## Want a ready-to-run server?
+
+The library fingerprints in-process and keeps the index in RAM. When you need the index to survive a restart, a JSON API for code that is not .NET, video fingerprinting, live stream monitoring, or a catalog that outgrows one process, run **Emy**, the server built on this library, as one Docker container:
+
+```bash
+docker run -d -v /persistent-dir:/app/data -p 3399:3399 -p 3340:3340 emysound/emy:latest
+```
+
+Open `http://localhost:3340`: the backoffice starts with a one-minute quickstart (a bundled sample track and a degraded cut of it), and every page shows the equivalent API call. The Community Edition is free for evaluation, development, CI and non-commercial use. [Quick start and API reference](https://emysound.com/developers/).
+
+| | SoundFingerprinting library | Emy server |
+|---|---|---|
+| Runs | in your .NET process | as a Docker container |
+| Index | in memory, rebuilt at start | on disk, persistent |
+| Clients | C# | cURL, any language over JSON, the .NET client |
+| Audio and video | audio and video fingerprints | audio and video, matched in one query |
+| Live streams | your code feeds samples | registers HTTP, HLS and radio streams itself |
+| Backoffice | none | tracks, queries, streams, matches |
+
 ## Documentation
 
 Full documentation is available on the [Wiki][wiki-page] page.
